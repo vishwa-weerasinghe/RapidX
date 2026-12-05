@@ -51,6 +51,8 @@ import VehicleFormPage from "./pages/admin/VehicleForm.jsx";
 import CustomerManagement from "./pages/admin/CustomerManagement.jsx";
 
 import { ThemeProvider } from "./context/ThemeContext.jsx";
+import { TranslationProvider } from "./context/TranslationContext.jsx";
+import FloatingLanguageButton from "./components/FloatingLanguageButton.jsx";
 
 const user = (() => {
   try {
@@ -64,7 +66,8 @@ const user = (() => {
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <ThemeProvider>
-      <BrowserRouter>
+      <TranslationProvider>
+        <BrowserRouter>
         <Routes>
           {/* Public Routes */}
           <Route path="/" element={<App />} />
@@ -177,7 +180,9 @@ createRoot(document.getElementById("root")).render(
           {/* fallback — send unknown paths to homepage, not login */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        <FloatingLanguageButton />
       </BrowserRouter>
+      </TranslationProvider>
     </ThemeProvider>
   </StrictMode>,
 );
