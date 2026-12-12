@@ -106,6 +106,81 @@ class MediaControllerTest extends TestCase
         $this->assertStringStartsWith('/uploads/', $media->file_path);
     }
 
+    public function test_admin_can_create_media_without_description_and_with_any_image_type_or_size(): void
+    {
+        $admin = $this->createAdmin();
+
+        $cases = [
+            ['title' => 'Large WebP', 'file' => UploadedFile::fake()->create('safari.webp', 15360, 'image/webp')],
+            ['title' => 'HEIC Photo', 'file' => UploadedFile::fake()->create('elephant.heic', 20480, 'image/heic')],
+            ['title' => 'AVIF Photo', 'file' => UploadedFile::fake()->create('leopard.avif', 12288, 'image/avif')],
+            ['title' => 'Vector Icon', 'file' => UploadedFile::fake()->create('badge.svg', 50, 'image/svg+xml')],
+        ];
+
+        foreach ($cases as $case) {
+            $response = $this->actingAs($admin, 'sanctum')
+                ->postJson('/api/media', [
+                    'title' => $case['title'],
+                    'image' => $case['file'],
+                ]);
+
+            $response->assertCreated()
+                ->assertJsonPath('title', $case['title'])
+                ->assertJsonPath('description', null);
+
+            $this->assertDatabaseHas('media', [
+                'title' => $case['title'],
+                'description' => null,
+            ]);
+        }
+    }
+
+    public function test_admin_can_update_media_image_with_any_type_or_size(): void
+    {
+        $admin = $this->createAdmin();
+        $media = Media::create([
+            'title' => 'Existing Media',
+            'description' => null,
+            'file_path' => '/uploads/original.jpg',
+        ]);
+
+        $response = $this->actingAs($admin, 'sanctum')
+            ->postJson('/api/media/' . $media->id, [
+                '_method' => 'PUT',
+                'title' => 'Updated Large HEIC',
+                'image' => UploadedFile::fake()->create('updated.heic', 18432, 'image/heic'),
+            ]);
+
+        $response->assertOk()
+            ->assertJsonPath('title', 'Updated Large HEIC');
+
+        $this->assertStringStartsWith('/uploads/', $response->json('file_path'));
+    }
+
+    public function test_admin_can_upload_a_set_of_images_at_once(): void
+    {
+        $admin = $this->createAdmin();
+
+        $response = $this->actingAs($admin, 'sanctum')
+            ->postJson('/api/media', [
+                'title' => 'Minneriya Elephant Herd',
+                'images' => [
+                    UploadedFile::fake()->create('herd-1.jpg', 1024, 'image/jpeg'),
+                    UploadedFile::fake()->create('herd-2.webp', 15360, 'image/webp'),
+                    UploadedFile::fake()->create('herd-3.heic', 2048, 'image/heic'),
+                ],
+            ]);
+
+        $response->assertCreated()->assertJsonCount(3);
+        $this->assertDatabaseCount('media', 3);
+
+        $paths = collect($response->json())->pluck('file_path')->all();
+        $this->assertCount(3, array_unique($paths));
+        foreach ($paths as $path) {
+            $this->assertStringStartsWith('/uploads/', $path);
+        }
+    }
+
     public function test_non_admin_cannot_create_media(): void
     {
         $user = $this->createUser();

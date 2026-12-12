@@ -167,36 +167,27 @@ export default function Packages() {
               return (
                 <div
                   key={pkg.id}
-                  className="group rounded-3xl overflow-hidden card backdrop-blur-md shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between"
+                  className="group rounded-[28px] p-4 sm:p-5 bg-white dark:bg-[#1D2B22] border border-[#EAE5DA] dark:border-[#2F4437] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.08)] hover:shadow-[0_22px_48px_-12px_rgba(0,0,0,0.14)] dark:shadow-[0_14px_38px_-10px_rgba(0,0,0,0.45)] transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between"
                 >
-                  <div>
+                  <div className="flex flex-col flex-grow">
                     {/* Image Banner */}
-                    <div className="relative overflow-hidden h-56 bg-slate-100 dark:bg-slate-800">
+                    <div className="relative overflow-hidden h-56 rounded-2xl bg-slate-100 dark:bg-slate-800">
                       <PackageImageCarousel images={packageImages} fallbackSrc={FALLBACK_PACKAGE_IMAGE} alt={pkg.Package_Name} />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
 
-                      <div className="absolute top-4 left-4">
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/40 backdrop-blur-md text-white text-[11px] font-bold border border-white/20">
-                          <Trees size={12} className="text-emerald-400" />
-                          <span>Wild Tour</span>
-                        </span>
-                      </div>
-
-                      <div className="absolute bottom-11 left-4 right-4 z-10">
-                        <h2 className="text-xl font-extrabold text-white leading-snug drop-shadow-sm">
-                          {pkg.Package_Name}
-                        </h2>
-                      </div>
                     </div>
 
                     {/* Body */}
-                    <div className="p-5 sm:p-6">
-                      <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6 line-clamp-3">
+                    <div className="px-2 pt-5 pb-2 flex flex-col flex-grow">
+                      <h2 className="font-outfit text-xl font-bold text-[#0E6B5E] dark:text-emerald-400 leading-snug tracking-tight mb-2.5">
+                        {pkg.Package_Name}
+                      </h2>
+
+                      <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-5 line-clamp-3">
                         {pkg.Description || "Experience an unforgettable safari journey across stunning wildlife sanctuaries."}
                       </p>
 
                       {/* Tiered Pricing Badges */}
-                      <div className="grid grid-cols-3 gap-2 mb-6 p-2.5 rounded-2xl bg-slate-50 dark:bg-surface-2/60 border border-slate-100 dark:border-border-dark/60 text-center">
+                      <div className="grid grid-cols-3 gap-2 mt-auto mb-5 p-2.5 rounded-2xl bg-slate-50 dark:bg-surface-2/60 border border-slate-100 dark:border-border-dark/60 text-center">
                         <div className="p-1">
                           <span className="text-[10px] font-semibold text-slate-400 block uppercase tracking-wider">
                             1 Adult
@@ -228,25 +219,27 @@ export default function Packages() {
                   </div>
 
                   {/* Actions Footer */}
-                  <div className="px-5 pb-5 sm:px-6 sm:pb-6 pt-0 space-y-2.5">
+                  <div className="px-2 pt-4 pb-1 border-t border-slate-100 dark:border-border-dark/60 flex items-center justify-between gap-3">
+                    {relatedSection ? (
+                      <Link
+                        to={`/blog#${relatedSection}`}
+                        className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-slate-800 dark:text-slate-200 font-semibold hover:text-[#0E6B5E] dark:hover:text-emerald-400 transition-colors group/link"
+                      >
+                        <span>View Details</span>
+                        <ArrowRight size={14} className="transition-transform group-hover/link:translate-x-0.5" />
+                      </Link>
+                    ) : (
+                      <span />
+                    )}
+
                     <button
                       type="button"
                       onClick={() => handleBook(pkg)}
-                      className="inline-flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-sacramento hover:bg-sacramento-600 dark:bg-castleton-500 dark:hover:bg-castleton-600 text-white font-bold text-sm shadow-sm hover:shadow transition-all active:scale-98 group"
+                      className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-[#24B865] hover:bg-[#1D9D55] text-white font-bold text-xs sm:text-sm shadow-sm hover:shadow-md transition-all active:scale-98 group/btn ml-auto"
                     >
                       <span>Book Safari</span>
-                      <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+                      <ArrowRight size={15} className="group-hover/btn:translate-x-0.5 transition-transform" />
                     </button>
-
-                    {relatedSection && (
-                      <Link
-                        to={`/blog#${relatedSection}`}
-                        className="inline-flex items-center justify-center gap-1.5 w-full py-1.5 text-xs text-sacramento dark:text-sacramento-300 font-bold hover:underline"
-                      >
-                        <span>Learn itinerary details</span>
-                        <ArrowRight size={13} />
-                      </Link>
-                    )}
                   </div>
                 </div>
               );

@@ -30,17 +30,17 @@ export function TopLoadingBar({ progress = 0, visible = true }) {
  */
 export function PackageCardSkeleton() {
   return (
-    <div className="w-full bg-white dark:bg-[#1D2B22] rounded-3xl overflow-hidden border border-gray-200 dark:border-[#2F4437] shadow-sm flex flex-col transition-colors">
+    <div className="w-full bg-white dark:bg-[#1D2B22] rounded-[28px] p-4 sm:p-5 border border-[#EAE5DA] dark:border-[#2F4437] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.08)] flex flex-col transition-colors">
       {/* Image Skeleton */}
-      <div className="relative h-64 sm:h-72 skeleton-shimmer overflow-hidden">
+      <div className="relative h-60 sm:h-64 rounded-2xl skeleton-shimmer overflow-hidden">
         {/* Subtle inner shine */}
         <div className="absolute inset-0 bg-black/5 dark:bg-white/5" />
       </div>
 
       {/* Content Skeleton */}
-      <div className="p-5 flex flex-col flex-grow">
+      <div className="px-2 pt-5 pb-1 flex flex-col flex-grow">
         {/* Title */}
-        <div className="h-5 w-3/4 skeleton-shimmer rounded-md mb-3" />
+        <div className="h-6 w-3/4 skeleton-shimmer rounded-md mb-3" />
 
         {/* Description Lines */}
         <div className="space-y-2 mb-5">
@@ -69,8 +69,11 @@ export function PackageCardSkeleton() {
           </div>
         </div>
 
-        {/* Action Button */}
-        <div className="h-11 w-full skeleton-shimmer rounded-full mt-4" />
+        {/* Footer Action Bar */}
+        <div className="pt-4 border-t border-gray-100 dark:border-neutral-800 flex items-center justify-between gap-3">
+          <div className="h-4 w-24 skeleton-shimmer rounded" />
+          <div className="h-10 w-28 skeleton-shimmer rounded-full" />
+        </div>
       </div>
     </div>
   );

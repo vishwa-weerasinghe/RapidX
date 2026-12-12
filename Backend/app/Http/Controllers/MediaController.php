@@ -35,44 +35,33 @@ class MediaController extends Controller
             'title'       => 'required|string|max:100',
             'description' => 'nullable|string',
             'blog_id'     => 'nullable|integer',
-            'image'       => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:10240',
+            'image'       => 'required_without:images|file',
+            'images'      => 'required_without:image|array|min:1',
+            'images.*'    => 'file',
         ]);
 
-        if ($request->hasFile('image')) {
-            $file = $request->file('image');
-            
-            try {
-                if (app()->environment('testing')) {
-                    $filename = time() . '_' . rand(100, 999) . '.' . $file->getClientOriginalExtension();
-                    $targetDir = public_path('uploads');
-                    if (!is_dir($targetDir)) {
-                        mkdir($targetDir, 0775, true);
-                    }
-                    $target = $targetDir . DIRECTORY_SEPARATOR . $filename;
-                    if (!@copy($file->getRealPath(), $target)) {
-                        $file->move($targetDir, $filename);
-                    }
-                    $validated['file_path'] = '/uploads/' . $filename;
-                } else {
-                    $result = cloudinary()->uploadApi()->upload($file->getRealPath(), [
-                        'folder' => 'uploads',
-                    ]);
-                    $validated['file_path'] = $result['secure_url'];
-                }
-            } catch (\Exception $e) {
-                $filename = time() . '_' . rand(100, 999) . '.' . $file->getClientOriginalExtension();
-                $targetDir = public_path('uploads');
-                if (!is_dir($targetDir)) {
-                    mkdir($targetDir, 0775, true);
-                }
-                $target = $targetDir . DIRECTORY_SEPARATOR . $filename;
-                if (!@copy($file->getRealPath(), $target)) {
-                    $file->move($targetDir, $filename);
-                }
-                $validated['file_path'] = '/uploads/' . $filename;
+        if ($request->hasFile('images')) {
+            $files = $request->file('images');
+            $files = is_array($files) ? $files : [$files];
+            $created = [];
+
+            foreach ($files as $file) {
+                $created[] = Media::create([
+                    'title' => $validated['title'],
+                    'description' => $validated['description'] ?? null,
+                    'blog_id' => $validated['blog_id'] ?? null,
+                    'file_path' => $this->uploadMediaFile($file),
+                ]);
             }
+
+            return response()->json($created, 201);
         }
 
+        if ($request->hasFile('image')) {
+            $validated['file_path'] = $this->uploadMediaFile($request->file('image'));
+        }
+
+        unset($validated['image'], $validated['images']);
         $media = Media::create($validated);
 
         return response()->json($media, 201);
@@ -93,7 +82,7 @@ class MediaController extends Controller
             'title'       => 'sometimes|required|string|max:100',
             'description' => 'nullable|string',
             'blog_id'     => 'sometimes|nullable|integer',
-            'image'       => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:10240',
+            'image'       => 'nullable|file',
         ]);
 
         if ($request->hasFile('image')) {
@@ -105,10 +94,15 @@ class MediaController extends Controller
             $file = $request->file('image');
             
             try {
-                $result = cloudinary()->uploadApi()->upload($file->getRealPath(), [
-                    'folder' => 'uploads',
-                ]);
-                $validated['file_path'] = $result['secure_url'];
+                if (app()->environment('testing')) {
+                    $validated['file_path'] = $this->storeLocalMediaFile($file);
+                } else {
+                    $result = cloudinary()->uploadApi()->upload($file->getRealPath(), [
+                        'folder' => 'uploads',
+                        'resource_type' => 'auto',
+                    ]);
+                    $validated['file_path'] = $result['secure_url'];
+                }
             } catch (\Exception $e) {
                 return response()->json(['message' => 'Failed to upload image to Cloudinary: ' . $e->getMessage()], 500);
             }
@@ -132,6 +126,40 @@ class MediaController extends Controller
         $medium->delete();
 
         return response()->json(['message' => 'Media deleted successfully']);
+    }
+
+    private function uploadMediaFile($file): string
+    {
+        try {
+            if (app()->environment('testing')) {
+                return $this->storeLocalMediaFile($file);
+            }
+
+            $result = cloudinary()->uploadApi()->upload($file->getRealPath(), [
+                'folder' => 'uploads',
+                'resource_type' => 'auto',
+            ]);
+
+            return $result['secure_url'];
+        } catch (\Exception $e) {
+            return $this->storeLocalMediaFile($file);
+        }
+    }
+
+    private function storeLocalMediaFile($file): string
+    {
+        $extension = $file->getClientOriginalExtension();
+        $filename = time() . '_' . str_replace('.', '', uniqid('', true)) . ($extension ? '.' . $extension : '');
+        $targetDir = public_path('uploads');
+        if (!is_dir($targetDir)) {
+            mkdir($targetDir, 0775, true);
+        }
+        $target = $targetDir . DIRECTORY_SEPARATOR . $filename;
+        if (!@copy($file->getRealPath(), $target)) {
+            $file->move($targetDir, $filename);
+        }
+
+        return '/uploads/' . $filename;
     }
 
     private function deleteMediaFile($filePath)

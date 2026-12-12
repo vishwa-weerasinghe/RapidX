@@ -62,7 +62,7 @@ return [
 
         'cloudinary' => [
             'driver' => 'cloudinary',
-            'url' => env('CLOUDINARY_URL'),
+            'url' => ($url = env('CLOUDINARY_URL')) ? str_replace(['<', '>'], '', (string) $url) : null,
         ],
 
     ],

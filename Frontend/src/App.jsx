@@ -87,13 +87,12 @@ function ReviewCardContent({ rev }) {
         </div>
       )}
       <span
-        className={`mt-auto self-start font-bold text-[10px] px-2.5 py-1 rounded-full uppercase tracking-wider ${
-          rev.isGuest
+        className={`mt-auto self-start font-bold text-[10px] px-2.5 py-1 rounded-full uppercase tracking-wider ${rev.isGuest
             ? "bg-amber-100 text-amber-800"
             : rev.source === "TripAdvisor"
               ? "bg-blue-50 text-blue-700"
               : "bg-castleton-50 text-castleton"
-        }`}
+          }`}
       >
         {rev.source || (rev.isGuest ? "Guest" : "Verified")}
       </span>
@@ -235,11 +234,10 @@ function ReviewCarousel({
               type="button"
               onClick={() => setIndex(i)}
               aria-label={`Go to slide ${i + 1}`}
-              className={`h-2 rounded-full transition-all duration-300 ${
-                i === index
+              className={`h-2 rounded-full transition-all duration-300 ${i === index
                   ? "w-6 bg-sacramento"
                   : "w-2 bg-gray-300 hover:bg-gray-400"
-              }`}
+                }`}
             />
           ))}
         </div>
@@ -832,7 +830,7 @@ export default function App() {
   const systemAverageRating =
     systemReviews.length > 0
       ? systemReviews.reduce((sum, rev) => sum + (Number(rev.rate) || 0), 0) /
-        systemReviews.length
+      systemReviews.length
       : 0;
   const systemFullStars = Math.round(systemAverageRating);
   const homepageStructuredData = getHomepageStructuredData(systemReviews);
@@ -847,20 +845,18 @@ export default function App() {
         structuredData={homepageStructuredData}
       />
       <div
-        className={`font-sans antialiased overflow-x-hidden selection:bg-[var(--primary)] selection:text-white transition-colors duration-200 ${
-          theme === "dark"
+        className={`font-sans antialiased overflow-x-hidden selection:bg-[var(--primary)] selection:text-white transition-colors duration-200 ${theme === "dark"
             ? "bg-[#101813] text-[#F5F5F5]"
             : "bg-[#F8F6F0] text-[#263238]"
-        }`}
+          }`}
       >
         {/* Toast Notification Alert Box */}
         {notification && (
           <div
-            className={`fixed top-24 right-5 p-5 rounded-xl shadow-2xl z-[9999] border-l-4 ${notification.type === "error" ? "border-red-500" : "border-sacramento"} max-w-sm animate-fade-in-left ${
-              theme === "dark"
+            className={`fixed top-24 right-5 p-5 rounded-xl shadow-2xl z-[9999] border-l-4 ${notification.type === "error" ? "border-red-500" : "border-sacramento"} max-w-sm animate-fade-in-left ${theme === "dark"
                 ? "bg-neutral-900 text-white"
                 : "bg-white text-neutral-800"
-            }`}
+              }`}
           >
             <p className="text-sm font-medium">{notification.text}</p>
           </div>
@@ -876,20 +872,18 @@ export default function App() {
 
         {/* Synchronized Header & Navbar */}
         <header
-          className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
-            isScrolled ? "px-3 pt-3 md:px-8" : "px-0 pt-0"
-          }`}
+          className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${isScrolled ? "px-3 pt-3 md:px-8" : "px-0 pt-0"
+            }`}
         >
           {/* Subtle dark gradient overlay for nav readability */}
           {!isScrolled && (
             <div className="absolute top-0 left-0 w-full h-40 bg-gradient-to-b from-black/70 to-transparent pointer-events-none -z-10"></div>
           )}
           <div
-            className={`max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between transition-all duration-500 relative ${
-              isScrolled
+            className={`max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between transition-all duration-500 relative ${isScrolled
                 ? "bg-[var(--page-bg)]/90 dark:bg-[var(--surface)]/90 backdrop-blur-xl rounded-full shadow-lg border border-[var(--border)]/40 py-2.5"
                 : "bg-transparent py-5 border-b border-white/10"
-            }`}
+              }`}
           >
             {/* Logo & Brand Name */}
             <div
@@ -904,11 +898,10 @@ export default function App() {
                 />
               </div>
               <span
-                className={`font-outfit text-lg sm:text-xl md:text-2xl font-extrabold tracking-tight transition-all duration-500 ${
-                  isScrolled
+                className={`font-outfit text-lg sm:text-xl md:text-2xl font-extrabold tracking-tight transition-all duration-500 ${isScrolled
                     ? "bg-clip-text text-transparent bg-gradient-to-r from-sacramento to-castleton dark:from-white dark:to-gray-400"
                     : "text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.4)]"
-                }`}
+                  }`}
               >
                 Wild Jeep Safari
               </span>
@@ -930,13 +923,12 @@ export default function App() {
                   <li key={section}>
                     <button
                       onClick={() => scrollToSection(section)}
-                      className={`px-2 lg:px-2.5 py-1 sm:py-1.5 rounded-full text-xs font-bold uppercase tracking-wide transition-all duration-300 ${
-                        activeSection === section
+                      className={`px-2 lg:px-2.5 py-1 sm:py-1.5 rounded-full text-xs font-bold uppercase tracking-wide transition-all duration-300 ${activeSection === section
                           ? "bg-sacramento text-white shadow shadow-sacramento/25"
                           : isScrolled
                             ? "text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/50 dark:hover:bg-slate-800/50"
                             : "text-white/80 hover:text-white hover:bg-white/10"
-                      }`}
+                        }`}
                     >
                       {section}
                     </button>
@@ -950,13 +942,12 @@ export default function App() {
                       setIsHelpMenuOpen((prev) => !prev);
                       setIsBlogMenuOpen(false);
                     }}
-                    className={`flex items-center gap-1 px-2 lg:px-2.5 py-1 sm:py-1.5 rounded-full text-xs font-bold uppercase tracking-wide transition-all duration-300 ${
-                      isHelpMenuOpen
+                    className={`flex items-center gap-1 px-2 lg:px-2.5 py-1 sm:py-1.5 rounded-full text-xs font-bold uppercase tracking-wide transition-all duration-300 ${isHelpMenuOpen
                         ? "bg-sacramento text-white shadow shadow-sacramento/25"
                         : isScrolled
                           ? "text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/50 dark:hover:bg-slate-800/50"
                           : "text-white/80 hover:text-white hover:bg-white/10"
-                    }`}
+                      }`}
                   >
                     Help
                     <span
@@ -986,13 +977,12 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setIsBlogMenuOpen((prev) => !prev)}
-                    className={`flex items-center gap-1 px-2 lg:px-2.5 py-1 sm:py-1.5 rounded-full text-xs font-bold uppercase tracking-wide transition-all duration-300 ${
-                      isBlogMenuOpen
+                    className={`flex items-center gap-1 px-2 lg:px-2.5 py-1 sm:py-1.5 rounded-full text-xs font-bold uppercase tracking-wide transition-all duration-300 ${isBlogMenuOpen
                         ? "bg-sacramento text-white shadow shadow-sacramento/25"
                         : isScrolled
                           ? "text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/50 dark:hover:bg-slate-800/50"
                           : "text-white/80 hover:text-white hover:bg-white/10"
-                    }`}
+                      }`}
                   >
                     Blog
                     <span
@@ -1061,11 +1051,10 @@ export default function App() {
                 {user ? (
                   <Link
                     to={dashboardLink}
-                    className={`flex items-center gap-1.5 text-xs font-bold px-4 py-2 border rounded-full hover:shadow transition-all duration-300 ${
-                      isScrolled
+                    className={`flex items-center gap-1.5 text-xs font-bold px-4 py-2 border rounded-full hover:shadow transition-all duration-300 ${isScrolled
                         ? "text-sacramento border-sacramento/25 hover:bg-sacramento/5 dark:text-white dark:border-neutral-800 dark:hover:bg-neutral-800"
                         : "text-white border-white/20 hover:bg-white/10"
-                    }`}
+                      }`}
                   >
                     <LayoutDashboard size={13} />
                     Dashboard
@@ -1074,11 +1063,10 @@ export default function App() {
                   <>
                     <Link
                       to="/login"
-                      className={`text-xs font-bold px-4 py-2 border rounded-full hover:shadow transition-all duration-300 ${
-                        isScrolled
+                      className={`text-xs font-bold px-4 py-2 border rounded-full hover:shadow transition-all duration-300 ${isScrolled
                           ? "text-slate-700 dark:text-slate-350 border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-850"
                           : "text-white border-white/20 hover:bg-white/10"
-                      }`}
+                        }`}
                     >
                       Log in
                     </Link>
@@ -1097,13 +1085,12 @@ export default function App() {
                   setIsMobileBlogOpen(false);
                   setIsMobileHelpOpen(false);
                 }}
-                className={`md:hidden flex items-center justify-center p-2.5 rounded-full transition-all duration-300 active:scale-95 ${
-                  isMobileMenuOpen
+                className={`md:hidden flex items-center justify-center p-2.5 rounded-full transition-all duration-300 active:scale-95 ${isMobileMenuOpen
                     ? "bg-sacramento text-white shadow-md"
                     : isScrolled
                       ? "bg-slate-100 dark:bg-neutral-800 text-slate-800 dark:text-white"
                       : "bg-white/20 text-white backdrop-blur-md"
-                }`}
+                  }`}
                 aria-label="Toggle navigation interface"
               >
                 {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
@@ -1127,11 +1114,10 @@ export default function App() {
                     <button
                       key={section}
                       onClick={() => scrollToSection(section)}
-                      className={`py-2.5 px-3 rounded-xl text-xs font-bold capitalize tracking-wide transition-all duration-200 text-left ${
-                        activeSection === section
+                      className={`py-2.5 px-3 rounded-xl text-xs font-bold capitalize tracking-wide transition-all duration-200 text-left ${activeSection === section
                           ? "bg-sacramento text-white shadow-md shadow-sacramento/30"
                           : "text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-neutral-800"
-                      }`}
+                        }`}
                     >
                       {section}
                     </button>
@@ -1143,11 +1129,10 @@ export default function App() {
                       setIsMobileHelpOpen((prev) => !prev);
                       setIsMobileBlogOpen(false);
                     }}
-                    className={`py-2.5 px-3 rounded-xl text-xs font-bold capitalize tracking-wide transition-all duration-200 text-left flex items-center justify-between ${
-                      isMobileHelpOpen
+                    className={`py-2.5 px-3 rounded-xl text-xs font-bold capitalize tracking-wide transition-all duration-200 text-left flex items-center justify-between ${isMobileHelpOpen
                         ? "bg-sacramento text-white shadow-md shadow-sacramento/30"
                         : "text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-neutral-800"
-                    }`}
+                      }`}
                   >
                     <span>Help</span>
                     <span
@@ -1179,11 +1164,10 @@ export default function App() {
                       setIsMobileBlogOpen((prev) => !prev);
                       setIsMobileHelpOpen(false);
                     }}
-                    className={`py-2.5 px-3 rounded-xl text-xs font-bold capitalize tracking-wide transition-all duration-200 text-left flex items-center justify-between ${
-                      isMobileBlogOpen
+                    className={`py-2.5 px-3 rounded-xl text-xs font-bold capitalize tracking-wide transition-all duration-200 text-left flex items-center justify-between ${isMobileBlogOpen
                         ? "bg-sacramento text-white shadow-md shadow-sacramento/30"
                         : "text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-neutral-800"
-                    }`}
+                      }`}
                   >
                     <span>Blog</span>
                     <span
@@ -1517,15 +1501,10 @@ export default function App() {
                   return (
                     <div
                       key={idx}
-                      className="relative group w-full bg-white dark:bg-neutral-900 rounded-3xl overflow-hidden border-2 border-black shadow-[0_0_0_1px_rgba(0,0,0,0.9),inset_0_1.5px_1px_rgba(255,255,255,0.45),inset_0_-1.5px_2px_rgba(255,255,255,0.15),0_20px_45px_-12px_rgba(0,0,0,0.35)] hover:shadow-[0_0_0_1px_rgba(0,0,0,1),inset_0_2px_1.5px_rgba(255,255,255,0.7),inset_0_-1.5px_2px_rgba(255,255,255,0.25),0_30px_60px_-15px_rgba(0,0,0,0.5)] hover:-translate-y-1 transition-all duration-300 flex flex-col"
+                      className="relative group w-full bg-white dark:bg-[#1D2B22] rounded-[28px] p-4 sm:p-5 border border-[#EAE5DA] dark:border-[#2F4437] shadow-[0_18px_45px_-10px_rgba(0,0,0,0.24),0_8px_20px_-8px_rgba(0,0,0,0.14)] hover:shadow-[0_26px_60px_-12px_rgba(0,0,0,0.34),0_12px_28px_-8px_rgba(0,0,0,0.2)] dark:shadow-[0_18px_45px_-10px_rgba(0,0,0,0.65)] dark:hover:shadow-[0_26px_60px_-12px_rgba(0,0,0,0.8)] hover:-translate-y-1 transition-all duration-300 flex flex-col"
                     >
-                      {/* Specular top border highlight */}
-                      <div className="absolute top-0 inset-x-8 h-[1.5px] bg-gradient-to-r from-transparent via-white/70 to-transparent pointer-events-none z-20" />
-
-                      {/* Luminous bottom rim reflection */}
-                      <div className="absolute bottom-0 inset-x-6 h-[2px] bg-gradient-to-r from-transparent via-white/80 dark:via-emerald-300/80 to-transparent pointer-events-none z-20 shadow-[0_0_8px_rgba(255,255,255,0.6)]" />
                       {/* Image */}
-                      <div className="relative h-64 sm:h-72 overflow-hidden bg-gray-50 dark:bg-neutral-800">
+                      <div className="relative h-60 sm:h-64 rounded-2xl overflow-hidden bg-gray-100 dark:bg-neutral-800">
                         <PackageImageCarousel
                           images={pkg.images}
                           fallbackSrc={pkg.img}
@@ -1533,15 +1512,15 @@ export default function App() {
                         />
 
                         {pkg.popular && (
-                          <span className="absolute top-4 right-4 bg-pink-600 text-white text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full border border-pink-500 shadow-md hover:scale-105 transition-all duration-300">
+                          <span className="absolute top-3.5 right-3.5 z-20 bg-pink-600 text-white text-[11px] font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full border border-pink-500 shadow-md">
                             Popular
                           </span>
                         )}
                       </div>
 
                       {/* Content */}
-                      <div className="p-6 sm:p-7 flex flex-col flex-grow">
-                        <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
+                      <div className="px-2 pt-5 pb-1 flex flex-col flex-grow">
+                        <h3 className="font-outfit text-xl sm:text-[22px] font-bold text-[#0E6B5E] dark:text-emerald-400 leading-snug tracking-tight mb-2.5">
                           {pkg.title}
                         </h3>
 
@@ -1552,39 +1531,39 @@ export default function App() {
                         </div>
 
                         {/* Features */}
-                        <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-gray-600 dark:text-gray-300 mb-4">
+                        <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-[13px] text-gray-600 dark:text-gray-300 mb-4">
                           <li className="flex items-center gap-2">
-                            <span className="text-green-600 shrink-0">✓</span>
+                            <span className="text-[#24B865] font-bold shrink-0">✓</span>
                             <span>Professional Driver</span>
                           </li>
 
                           <li className="flex items-center gap-2">
-                            <span className="text-green-600 shrink-0">✓</span>
+                            <span className="text-[#24B865] font-bold shrink-0">✓</span>
                             <span>Comfortable Jeep</span>
                           </li>
 
                           <li className="flex items-center gap-2">
-                            <span className="text-green-600 shrink-0">✓</span>
+                            <span className="text-[#24B865] font-bold shrink-0">✓</span>
                             <span>Reasonable Prices</span>
                           </li>
 
                           <li className="flex items-center gap-2">
-                            <span className="text-green-600 shrink-0">✓</span>
+                            <span className="text-[#24B865] font-bold shrink-0">✓</span>
                             <span>Safari Entrance Ticket</span>
                           </li>
 
                           <li className="flex items-center gap-2">
-                            <span className="text-green-600 shrink-0">✓</span>
+                            <span className="text-[#24B865] font-bold shrink-0">✓</span>
                             <span>Water Bottle</span>
                           </li>
 
                           <li className="flex items-center gap-2">
-                            <span className="text-green-600 shrink-0">✓</span>
+                            <span className="text-[#24B865] font-bold shrink-0">✓</span>
                             <span>Binoculars</span>
                           </li>
 
                           <li className="flex items-center gap-2">
-                            <span className="text-green-600 shrink-0">✓</span>
+                            <span className="text-[#24B865] font-bold shrink-0">✓</span>
                             <span>Pick-Up & Drop-Off</span>
                           </li>
 
@@ -1601,7 +1580,7 @@ export default function App() {
 
                           {isPolonnaruwa && (
                             <li className="flex items-center gap-2">
-                              <span className="text-green-600 shrink-0">✓</span>
+                              <span className="text-[#24B865] font-bold shrink-0">✓</span>
                               <span>Sri Lankan Buffet Lunch</span>
                             </li>
                           )}
@@ -1613,7 +1592,7 @@ export default function App() {
                             <span className="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider">
                               Starting from
                             </span>
-                            <span className="text-2xl font-extrabold text-castleton dark:text-emerald-400">
+                            <span className="text-2xl font-extrabold text-[#0E6B5E] dark:text-emerald-400">
                               ${pkg.price}
                             </span>
                             <span className="text-xs text-gray-400 dark:text-gray-500">
@@ -1622,32 +1601,36 @@ export default function App() {
                           </div>
                         )}
 
-                        {/* Buttons */}
-                        <div className="flex gap-3 mt-auto pt-4 border-t border-gray-100 dark:border-neutral-800">
-                          <button
-                            onClick={() => handleBookNow(pkg)}
-                            className="flex-1 bg-[#2E7D32] text-white font-bold text-center py-3 rounded-xl shadow-md hover:bg-[#1B5E20] hover:shadow-lg transition-all duration-300 transform hover:-translate-y-[2px] cursor-pointer"
-                          >
-                            Book Now
-                          </button>
+                        {/* Footer Actions */}
+                        <div className="mt-auto pt-4 border-t border-gray-100 dark:border-neutral-800 flex flex-wrap items-center justify-between gap-2.5">
+                          {relatedSection ? (
+                            <Link
+                              to={`/blog#${relatedSection}`}
+                              className="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-800 dark:text-gray-200 hover:text-[#0E6B5E] dark:hover:text-emerald-400 transition-colors group/link"
+                            >
+                              <span>Read More</span>
+                              <span className="transition-transform duration-200 group-hover/link:translate-x-0.5">→</span>
+                            </Link>
+                          ) : (
+                            <span />
+                          )}
 
-                          <button
-                            onClick={() => handleAddToCart(pkg)}
-                            className="flex-1 border-2 border-sacramento text-sacramento dark:text-emerald-400 dark:border-emerald-500/40 py-3 rounded-xl font-semibold hover:bg-sacramento/10 transition-colors cursor-pointer"
-                          >
-                            Add to Cart
-                          </button>
+                          <div className="flex items-center gap-2 ml-auto">
+                            <button
+                              onClick={() => handleAddToCart(pkg)}
+                              className="px-4 py-2.5 rounded-full border border-[#0E6B5E]/30 dark:border-emerald-500/40 text-[#0E6B5E] dark:text-emerald-400 text-xs sm:text-sm font-semibold hover:bg-[#0E6B5E]/5 dark:hover:bg-emerald-500/10 transition-colors cursor-pointer"
+                            >
+                              Add to Cart
+                            </button>
+
+                            <button
+                              onClick={() => handleBookNow(pkg)}
+                              className="px-5 py-2.5 rounded-full bg-[#24B865] hover:bg-[#1D9D55] text-white text-xs sm:text-sm font-bold shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer"
+                            >
+                              Book Now
+                            </button>
+                          </div>
                         </div>
-
-                        {relatedSection && (
-                          <Link
-                            to={`/blog#${relatedSection}`}
-                            className="mt-3 inline-flex items-center justify-center gap-1 text-sacramento dark:text-emerald-400 font-bold hover:underline transition-colors"
-                          >
-                            Read More
-                            <span className="text-xs">→</span>
-                          </Link>
-                        )}
                       </div>
                     </div>
                   );
@@ -2196,11 +2179,10 @@ export default function App() {
                                     );
                                     setGuestMenuOpen(false);
                                   }}
-                                  className={`w-full text-left px-4 py-3 text-sm transition-colors hover:bg-gray-50 ${
-                                    isActive
+                                  className={`w-full text-left px-4 py-3 text-sm transition-colors hover:bg-gray-50 ${isActive
                                       ? "bg-sacramento/10 text-sacramento font-semibold"
                                       : "text-gray-700"
-                                  }`}
+                                    }`}
                                 >
                                   {opt.label}
                                 </button>
@@ -2393,9 +2375,8 @@ export default function App() {
                   >
                     <span className="text-base sm:text-lg">{item.q}</span>
                     <ChevronDown
-                      className={`w-5 h-5 shrink-0 text-gray-500 transition-transform duration-300 ${
-                        openFaq === idx ? "rotate-180 text-castleton" : ""
-                      }`}
+                      className={`w-5 h-5 shrink-0 text-gray-500 transition-transform duration-300 ${openFaq === idx ? "rotate-180 text-castleton" : ""
+                        }`}
                     />
                   </button>
                   {openFaq === idx && (
@@ -2934,9 +2915,8 @@ export default function App() {
 
         {/* Floating Action Buttons */}
         <div
-          className={`fixed right-6 z-50 transition-all duration-300 ${
-            showScrollTop ? "bottom-[84px]" : "bottom-6"
-          }`}
+          className={`fixed right-6 z-50 transition-all duration-300 ${showScrollTop ? "bottom-[84px]" : "bottom-6"
+            }`}
         >
           <LanguageSwitcher variant="fab" placement="top" />
         </div>
