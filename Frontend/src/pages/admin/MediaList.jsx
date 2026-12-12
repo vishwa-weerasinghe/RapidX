@@ -119,9 +119,11 @@ export default function MediaList() {
                   <h3 className="font-bold text-sm text-slate-900 dark:text-white line-clamp-1 group-hover:text-sacramento dark:group-hover:text-sacramento-300 transition-colors">
                     {item.title}
                   </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
-                    {item.description || "No description provided"}
-                  </p>
+                  {item.description && (
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
+                      {item.description}
+                    </p>
+                  )}
                 </div>
 
                 <div className="flex items-center justify-end gap-2 pt-3 mt-3 border-t border-border-light/60 dark:border-border-dark/40">
