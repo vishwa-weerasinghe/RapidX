@@ -88,10 +88,10 @@ function ReviewCardContent({ rev }) {
       )}
       <span
         className={`mt-auto self-start font-bold text-[10px] px-2.5 py-1 rounded-full uppercase tracking-wider ${rev.isGuest
-            ? "bg-amber-100 text-amber-800"
-            : rev.source === "TripAdvisor"
-              ? "bg-blue-50 text-blue-700"
-              : "bg-castleton-50 text-castleton"
+          ? "bg-amber-100 text-amber-800"
+          : rev.source === "TripAdvisor"
+            ? "bg-blue-50 text-blue-700"
+            : "bg-castleton-50 text-castleton"
           }`}
       >
         {rev.source || (rev.isGuest ? "Guest" : "Verified")}
@@ -235,8 +235,8 @@ function ReviewCarousel({
               onClick={() => setIndex(i)}
               aria-label={`Go to slide ${i + 1}`}
               className={`h-2 rounded-full transition-all duration-300 ${i === index
-                  ? "w-6 bg-sacramento"
-                  : "w-2 bg-gray-300 hover:bg-gray-400"
+                ? "w-6 bg-sacramento"
+                : "w-2 bg-gray-300 hover:bg-gray-400"
                 }`}
             />
           ))}
@@ -835,6 +835,42 @@ export default function App() {
   const systemFullStars = Math.round(systemAverageRating);
   const homepageStructuredData = getHomepageStructuredData(systemReviews);
 
+  const [visibleCount, setVisibleCount] = useState(8);
+
+  const bentoSpan = (i) => {
+    const n = i % 8;
+    if (n === 0) return "sm:col-span-2 lg:row-span-2";
+    if (n === 5) return "sm:col-span-2";
+    return "";
+  };
+
+  const lightboxIndex = lightboxImage
+    ? galleryImages.findIndex((g) => g.src === lightboxImage.src)
+    : -1;
+
+  const stepLightbox = (dir) => {
+    if (lightboxIndex < 0) return;
+    const len = galleryImages.length;
+    setLightboxImage(galleryImages[(lightboxIndex + dir + len) % len]);
+  };
+
+  useEffect(() => {
+    if (!lightboxImage) return;
+    const onKey = (e) => {
+      if (e.key === "Escape") setLightboxImage(null);
+      if (e.key === "ArrowRight") stepLightbox(1);
+      if (e.key === "ArrowLeft") stepLightbox(-1);
+    };
+    const oldOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = oldOverflow;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lightboxImage]);
+
   return (
     <>
       <SEO
@@ -846,16 +882,16 @@ export default function App() {
       />
       <div
         className={`font-sans antialiased overflow-x-hidden selection:bg-[var(--primary)] selection:text-white transition-colors duration-200 ${theme === "dark"
-            ? "bg-[#101813] text-[#F5F5F5]"
-            : "bg-[#F8F6F0] text-[#263238]"
+          ? "bg-[#101813] text-[#F5F5F5]"
+          : "bg-[#F8F6F0] text-[#263238]"
           }`}
       >
         {/* Toast Notification Alert Box */}
         {notification && (
           <div
             className={`fixed top-24 right-5 p-5 rounded-xl shadow-2xl z-[9999] border-l-4 ${notification.type === "error" ? "border-red-500" : "border-sacramento"} max-w-sm animate-fade-in-left ${theme === "dark"
-                ? "bg-neutral-900 text-white"
-                : "bg-white text-neutral-800"
+              ? "bg-neutral-900 text-white"
+              : "bg-white text-neutral-800"
               }`}
           >
             <p className="text-sm font-medium">{notification.text}</p>
@@ -881,8 +917,8 @@ export default function App() {
           )}
           <div
             className={`max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between transition-all duration-500 relative ${isScrolled
-                ? "bg-[var(--page-bg)]/90 dark:bg-[var(--surface)]/90 backdrop-blur-xl rounded-full shadow-lg border border-[var(--border)]/40 py-2.5"
-                : "bg-transparent py-5 border-b border-white/10"
+              ? "bg-[var(--page-bg)]/90 dark:bg-[var(--surface)]/90 backdrop-blur-xl rounded-full shadow-lg border border-[var(--border)]/40 py-2.5"
+              : "bg-transparent py-5 border-b border-white/10"
               }`}
           >
             {/* Logo & Brand Name */}
@@ -899,8 +935,8 @@ export default function App() {
               </div>
               <span
                 className={`font-outfit text-lg sm:text-xl md:text-2xl font-extrabold tracking-tight transition-all duration-500 ${isScrolled
-                    ? "bg-clip-text text-transparent bg-gradient-to-r from-sacramento to-castleton dark:from-white dark:to-gray-400"
-                    : "text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.4)]"
+                  ? "bg-clip-text text-transparent bg-gradient-to-r from-sacramento to-castleton dark:from-white dark:to-gray-400"
+                  : "text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.4)]"
                   }`}
               >
                 Wild Jeep Safari
@@ -924,10 +960,10 @@ export default function App() {
                     <button
                       onClick={() => scrollToSection(section)}
                       className={`px-2 lg:px-2.5 py-1 sm:py-1.5 rounded-full text-xs font-bold uppercase tracking-wide transition-all duration-300 ${activeSection === section
-                          ? "bg-sacramento text-white shadow shadow-sacramento/25"
-                          : isScrolled
-                            ? "text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/50 dark:hover:bg-slate-800/50"
-                            : "text-white/80 hover:text-white hover:bg-white/10"
+                        ? "bg-sacramento text-white shadow shadow-sacramento/25"
+                        : isScrolled
+                          ? "text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/50 dark:hover:bg-slate-800/50"
+                          : "text-white/80 hover:text-white hover:bg-white/10"
                         }`}
                     >
                       {section}
@@ -943,10 +979,10 @@ export default function App() {
                       setIsBlogMenuOpen(false);
                     }}
                     className={`flex items-center gap-1 px-2 lg:px-2.5 py-1 sm:py-1.5 rounded-full text-xs font-bold uppercase tracking-wide transition-all duration-300 ${isHelpMenuOpen
-                        ? "bg-sacramento text-white shadow shadow-sacramento/25"
-                        : isScrolled
-                          ? "text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/50 dark:hover:bg-slate-800/50"
-                          : "text-white/80 hover:text-white hover:bg-white/10"
+                      ? "bg-sacramento text-white shadow shadow-sacramento/25"
+                      : isScrolled
+                        ? "text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/50 dark:hover:bg-slate-800/50"
+                        : "text-white/80 hover:text-white hover:bg-white/10"
                       }`}
                   >
                     Help
@@ -978,10 +1014,10 @@ export default function App() {
                     type="button"
                     onClick={() => setIsBlogMenuOpen((prev) => !prev)}
                     className={`flex items-center gap-1 px-2 lg:px-2.5 py-1 sm:py-1.5 rounded-full text-xs font-bold uppercase tracking-wide transition-all duration-300 ${isBlogMenuOpen
-                        ? "bg-sacramento text-white shadow shadow-sacramento/25"
-                        : isScrolled
-                          ? "text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/50 dark:hover:bg-slate-800/50"
-                          : "text-white/80 hover:text-white hover:bg-white/10"
+                      ? "bg-sacramento text-white shadow shadow-sacramento/25"
+                      : isScrolled
+                        ? "text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/50 dark:hover:bg-slate-800/50"
+                        : "text-white/80 hover:text-white hover:bg-white/10"
                       }`}
                   >
                     Blog
@@ -1052,8 +1088,8 @@ export default function App() {
                   <Link
                     to={dashboardLink}
                     className={`flex items-center gap-1.5 text-xs font-bold px-4 py-2 border rounded-full hover:shadow transition-all duration-300 ${isScrolled
-                        ? "text-sacramento border-sacramento/25 hover:bg-sacramento/5 dark:text-white dark:border-neutral-800 dark:hover:bg-neutral-800"
-                        : "text-white border-white/20 hover:bg-white/10"
+                      ? "text-sacramento border-sacramento/25 hover:bg-sacramento/5 dark:text-white dark:border-neutral-800 dark:hover:bg-neutral-800"
+                      : "text-white border-white/20 hover:bg-white/10"
                       }`}
                   >
                     <LayoutDashboard size={13} />
@@ -1064,8 +1100,8 @@ export default function App() {
                     <Link
                       to="/login"
                       className={`text-xs font-bold px-4 py-2 border rounded-full hover:shadow transition-all duration-300 ${isScrolled
-                          ? "text-slate-700 dark:text-slate-350 border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-850"
-                          : "text-white border-white/20 hover:bg-white/10"
+                        ? "text-slate-700 dark:text-slate-350 border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-850"
+                        : "text-white border-white/20 hover:bg-white/10"
                         }`}
                     >
                       Log in
@@ -1086,10 +1122,10 @@ export default function App() {
                   setIsMobileHelpOpen(false);
                 }}
                 className={`md:hidden flex items-center justify-center p-2.5 rounded-full transition-all duration-300 active:scale-95 ${isMobileMenuOpen
-                    ? "bg-sacramento text-white shadow-md"
-                    : isScrolled
-                      ? "bg-slate-100 dark:bg-neutral-800 text-slate-800 dark:text-white"
-                      : "bg-white/20 text-white backdrop-blur-md"
+                  ? "bg-sacramento text-white shadow-md"
+                  : isScrolled
+                    ? "bg-slate-100 dark:bg-neutral-800 text-slate-800 dark:text-white"
+                    : "bg-white/20 text-white backdrop-blur-md"
                   }`}
                 aria-label="Toggle navigation interface"
               >
@@ -1115,8 +1151,8 @@ export default function App() {
                       key={section}
                       onClick={() => scrollToSection(section)}
                       className={`py-2.5 px-3 rounded-xl text-xs font-bold capitalize tracking-wide transition-all duration-200 text-left ${activeSection === section
-                          ? "bg-sacramento text-white shadow-md shadow-sacramento/30"
-                          : "text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-neutral-800"
+                        ? "bg-sacramento text-white shadow-md shadow-sacramento/30"
+                        : "text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-neutral-800"
                         }`}
                     >
                       {section}
@@ -1130,8 +1166,8 @@ export default function App() {
                       setIsMobileBlogOpen(false);
                     }}
                     className={`py-2.5 px-3 rounded-xl text-xs font-bold capitalize tracking-wide transition-all duration-200 text-left flex items-center justify-between ${isMobileHelpOpen
-                        ? "bg-sacramento text-white shadow-md shadow-sacramento/30"
-                        : "text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-neutral-800"
+                      ? "bg-sacramento text-white shadow-md shadow-sacramento/30"
+                      : "text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-neutral-800"
                       }`}
                   >
                     <span>Help</span>
@@ -1165,8 +1201,8 @@ export default function App() {
                       setIsMobileHelpOpen(false);
                     }}
                     className={`py-2.5 px-3 rounded-xl text-xs font-bold capitalize tracking-wide transition-all duration-200 text-left flex items-center justify-between ${isMobileBlogOpen
-                        ? "bg-sacramento text-white shadow-md shadow-sacramento/30"
-                        : "text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-neutral-800"
+                      ? "bg-sacramento text-white shadow-md shadow-sacramento/30"
+                      : "text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-neutral-800"
                       }`}
                   >
                     <span>Blog</span>
@@ -2180,8 +2216,8 @@ export default function App() {
                                     setGuestMenuOpen(false);
                                   }}
                                   className={`w-full text-left px-4 py-3 text-sm transition-colors hover:bg-gray-50 ${isActive
-                                      ? "bg-sacramento/10 text-sacramento font-semibold"
-                                      : "text-gray-700"
+                                    ? "bg-sacramento/10 text-sacramento font-semibold"
+                                    : "text-gray-700"
                                     }`}
                                 >
                                   {opt.label}
@@ -2242,80 +2278,154 @@ export default function App() {
         </section>
 
         {/* --- PHOTO GALLERY --- */}
-        <section
-          id="gallery"
-          className="py-20 md:py-28 bg-white border-t border-gray-100"
-        >
+        <section id="gallery" className="py-20 md:py-28 bg-white">
           <div className="max-w-7xl mx-auto px-4 md:px-6">
-            <div className="text-center max-w-xl mx-auto mb-16">
-              <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gray-50 text-castleton text-xs font-bold uppercase tracking-widest mb-6 border border-gray-100">
-                <span className="w-2 h-2 rounded-full bg-castleton"></span>
-                Photo Gallery
-              </span>
-              <h2 className="font-outfit text-3xl sm:text-5xl font-bold text-gray-900">
-                Captured Moments
-              </h2>
+            <div className="flex flex-col items-center text-center gap-4 mb-10 md:mb-14">
+              <div className="text-center max-w-xl mx-auto mb-16">
+                <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gray-50 text-castleton text-xs font-bold uppercase tracking-widest mb-6 border border-gray-100">
+                  <span className="w-2 h-2 rounded-full bg-castleton"></span>
+                  Photo Gallery
+                </span>
+                <h2 className="font-outfit text-3xl sm:text-5xl font-bold text-gray-900">
+                  Captured Moments
+                </h2>
+              </div>
+              {galleryImages.length > 0 && (
+                <p className="text-sm text-gray-500 font-medium">
+                  {Math.min(visibleCount, galleryImages.length)} of{" "}
+                  {galleryImages.length} photos
+                </p>
+              )}
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {galleryImages.map((img, idx) => (
-                <div
-                  key={idx}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 auto-rows-[240px] lg:auto-rows-[230px] grid-flow-dense gap-3 md:gap-4">
+              {galleryImages.slice(0, visibleCount).map((img, idx) => (
+                <button
+                  key={img.src + idx}
+                  type="button"
                   onClick={() => setLightboxImage(img)}
-                  className="relative h-64 sm:h-72 rounded-3xl overflow-hidden cursor-pointer group shadow-sm border border-gray-100 hover:shadow-xl transition-all duration-500"
+                  aria-label={`Open photo: ${img.alt}`}
+                  className={`group relative overflow-hidden rounded-2xl bg-gray-100 text-left focus:outline-none focus-visible:ring-4 focus-visible:ring-castleton/40 ${bentoSpan(idx)}`}
                 >
                   <img
                     src={img.src}
                     alt={img.alt}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    loading="lazy"
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none"
                   />
-                  <div className="absolute inset-0 bg-white/80 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 z-10 text-castleton">
-                    <div className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                      <svg
-                        className="w-5 h-5"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"
-                        />
-                      </svg>
-                    </div>
+                  <div className="absolute inset-x-0 bottom-0 p-4 pt-16 bg-gradient-to-t from-black/70 via-black/30 to-transparent lg:opacity-0 lg:translate-y-2 lg:group-hover:opacity-100 lg:group-hover:translate-y-0 lg:group-focus-visible:opacity-100 lg:group-focus-visible:translate-y-0 transition-all duration-300">
+                    <p className="text-white text-sm font-medium leading-snug line-clamp-2">
+                      {img.alt}
+                    </p>
                   </div>
-                </div>
+                </button>
               ))}
             </div>
+
+            {visibleCount < galleryImages.length && (
+              <div className="mt-10 flex justify-center">
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((v) => v + 8)}
+                  className="px-7 py-3 rounded-full bg-castleton text-white font-semibold text-sm hover:opacity-90 active:scale-95 transition focus:outline-none focus-visible:ring-4 focus-visible:ring-castleton/40"
+                >
+                  Show more photos
+                </button>
+              </div>
+            )}
           </div>
         </section>
 
         {/* Media Overlay Lightbox */}
         {lightboxImage && (
           <div
-            className="fixed top-0 left-0 w-full h-full bg-neutral-950/95 z-[99999] flex items-center justify-center p-4 animate-fade-in"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Photo viewer"
+            className="fixed inset-0 z-[99999] bg-neutral-950/95 backdrop-blur-sm flex flex-col animate-fade-in"
             onClick={() => setLightboxImage(null)}
           >
+            {/* Top bar */}
             <div
-              className="relative max-w-4xl max-h-[90vh] z-50"
+              className="flex items-center justify-between px-4 md:px-8 py-4 text-white"
               onClick={(e) => e.stopPropagation()}
             >
+              <span className="text-sm font-medium text-white/70">
+                {lightboxIndex + 1} / {galleryImages.length}
+              </span>
               <button
+                type="button"
                 onClick={() => setLightboxImage(null)}
-                className="absolute -top-10 right-0 text-white text-3xl hover:scale-110 transition cursor-pointer"
+                aria-label="Close photo viewer"
+                className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
-                &times;
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
               </button>
+            </div>
+
+            {/* Image + arrows */}
+            <div className="relative flex-1 min-h-0 flex items-center justify-center px-4 md:px-20">
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  stepLightbox(-1);
+                }}
+                aria-label="Previous photo"
+                className="absolute left-2 md:left-6 z-10 w-11 h-11 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center transition focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+
               <img
+                key={lightboxImage.src}
                 src={lightboxImage.src}
                 alt={lightboxImage.alt}
-                className="max-w-full max-h-[80vh] rounded-lg object-contain shadow-2xl"
+                onClick={(e) => e.stopPropagation()}
+                className="max-w-full max-h-full rounded-xl object-contain shadow-2xl animate-fade-in"
               />
-              <p className="text-center text-neutral-400 text-sm mt-3 font-medium">
+
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  stepLightbox(1);
+                }}
+                aria-label="Next photo"
+                className="absolute right-2 md:right-6 z-10 w-11 h-11 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center transition focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+
+            {/* Caption + thumbnails */}
+            <div className="px-4 md:px-8 pt-4 pb-5" onClick={(e) => e.stopPropagation()}>
+              <p className="text-center text-white/80 text-sm font-medium mb-4">
                 {lightboxImage.alt}
               </p>
+              <div className="hidden md:flex gap-2 justify-center overflow-x-auto">
+                {galleryImages.map((img, i) => (
+                  <button
+                    key={img.src + i}
+                    type="button"
+                    onClick={() => setLightboxImage(img)}
+                    aria-label={`Show photo ${i + 1}`}
+                    aria-current={i === lightboxIndex}
+                    className={`shrink-0 w-16 h-12 rounded-lg overflow-hidden transition focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${i === lightboxIndex
+                      ? "ring-2 ring-white opacity-100"
+                      : "opacity-40 hover:opacity-80"
+                      }`}
+                  >
+                    <img src={img.src} alt="" loading="lazy" className="w-full h-full object-cover" />
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         )}
@@ -2444,6 +2554,28 @@ export default function App() {
 
                 <div className="space-y-4 text-neutral-700 dark:text-neutral-300">
                   {/* Contact Card 1 */}
+                  <a
+                    href="https://wa.me/94778902811?text=Hello!%20I%20need%20assistance."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-start gap-5 p-4 rounded-2xl hover:bg-white dark:hover:bg-neutral-800/50 transition duration-300 shadow-sm border border-transparent hover:border-neutral-100 dark:hover:border-neutral-800"
+                  >
+                    <div className="w-12 h-12 rounded-full bg-castleton-50 dark:bg-castleton-900/40 flex items-center justify-center text-castleton dark:text-castleton-300 shrink-0">
+                      <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-sm text-neutral-900 dark:text-white mb-1">
+                        WhatsApp
+                      </h4>
+                      <span className="block hover:text-castleton transition">
+                        Chat with us on WhatsApp
+                      </span>
+                    </div>
+                  </a>
+
+                  {/* Contact Card 2 */}
                   <div className="flex items-start gap-5 p-4 rounded-2xl hover:bg-white dark:hover:bg-neutral-800/50 transition duration-300 shadow-sm border border-transparent hover:border-neutral-100 dark:hover:border-neutral-800">
                     <div className="w-12 h-12 rounded-full bg-castleton-50 dark:bg-castleton-900/40 flex items-center justify-center text-castleton dark:text-castleton-300 shrink-0">
                       <svg
@@ -2473,7 +2605,7 @@ export default function App() {
                     </div>
                   </div>
 
-                  {/* Contact Card 2 */}
+                  {/* Contact Card 3 */}
                   <div className="flex items-start gap-5 p-4 rounded-2xl hover:bg-white dark:hover:bg-neutral-800/50 transition duration-300 shadow-sm border border-transparent hover:border-neutral-100 dark:hover:border-neutral-800">
                     <div className="w-12 h-12 rounded-full bg-castleton-50 dark:bg-castleton-900/40 flex items-center justify-center text-castleton dark:text-castleton-300 shrink-0">
                       <svg
@@ -2503,7 +2635,7 @@ export default function App() {
                     </div>
                   </div>
 
-                  {/* Contact Card 3 */}
+                  {/* Contact Card 4 */}
                   <div className="flex items-start gap-5 p-4 rounded-2xl hover:bg-white dark:hover:bg-neutral-800/50 transition duration-300 shadow-sm border border-transparent hover:border-neutral-100 dark:hover:border-neutral-800">
                     <div className="w-12 h-12 rounded-full bg-castleton-50 dark:bg-castleton-900/40 flex items-center justify-center text-castleton dark:text-castleton-300 shrink-0">
                       <svg
